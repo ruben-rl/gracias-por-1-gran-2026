@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Felices Fiestas y Próspero 2027! - Comercializadora Tecrisi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #071324;
+            --bg-card: rgba(15, 35, 62, 0.75);
+            --cyan-glow: #00d2ff;
+            --gold-light: #ffe28a;
+            --gold-main: #d4af37;
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top center, #132f57 0%, var(--bg-dark) 75%);
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Capa de Vidrio "FELIZ AÑO" que se destruye en automático */
+        #glass-shatter-stage {
+            position: fixed;
+            inset: 0;
+            z-index: 30;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .glass-pane {
+            position: relative;
+            width: min(92vw, 720px);
+            min-height: 230px;
+            padding: 36px 28px;
+            border-radius: 26px;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.22) 0%,
+                rgba(0, 210, 255, 0.12) 45%,
+                rgba(255, 226, 138, 0.16) 100%
+            );
+            backdrop-filter: blur(14px) brightness(1.15);
+            -webkit-backdrop-filter: blur(14px) brightness(1.15);
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            box-shadow:
+                inset 0 0 35px rgba(255, 255, 255, 0.25),
+                0 25px 60px rgba(0, 0, 0, 0.55);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            animation: glassImpactShake 1.35s cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards;
+        }
+
+        .glass-pane::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 26px;
+            background: linear-gradient(
+                115deg,
+                transparent 20%,
+                rgba(255, 255, 255, 0.28) 38%,
+                transparent 52%
+            );
+            pointer-events: none;
+        }
+
+        .glass-cracks {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .crack-line {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.92);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            filter: drop-shadow(0 0 6px rgba(0, 210, 255, 0.85));
+            stroke-dasharray: 600;
+            stroke-dashoffset: 600;
+            animation: drawCrack 0.55s ease-out 0.65s forwards;
+        }
+
+        .crack-line.secondary {
+            stroke-width: 1.25;
+            stroke: rgba(255, 226, 138, 0.9);
+            stroke-dasharray: 320;
+            stroke-dashoffset: 320;
+            animation: drawCrack 0.45s ease-out 0.85s forwards;
+        }
+
+        @keyframes drawCrack {
+            to { stroke-dashoffset: 0; }
+        }
+
+        .glass-text {
+            position: relative;
+            z-index: 2;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(42px, 9vw, 84px);
+            font-weight: 700;
+            letter-spacing: 3px;
+            line-height: 1.05;
+            color: rgba(255, 255, 255, 0.94);
+            text-shadow:
+                0 2px 14px rgba(0, 210, 255, 0.45),
+                0 6px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        .glass-sub {
+            position: relative;
+            z-index: 2;
+            margin-top: 8px;
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+
+        @keyframes glassImpactShake {
+            0% {
+                opacity: 0;
+                transform: scale(0.88);
+            }
+            20% {
+                opacity: 1;
+                transform: scale(1.02);
+            }
+            65% {
+                transform: scale(1) translate(0, 0);
+            }
+            75% {
+                transform: translate(-5px, 2px) rotate(-0.6deg);
+            }
+            83% {
+                transform: translate(5px, -2px) rotate(0.6deg);
+            }
+            91% {
+                transform: translate(-3px, 1px) rotate(-0.3deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1.04);
+            }
+        }
+
+        .shard {
+            position: fixed;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.42),
+                rgba(0, 210, 255, 0.16)
+            );
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+            pointer-events: none;
+            z-index: 31;
+            animation: shardFly var(--dur, 1.1s) cubic-bezier(0.22, 0.8, 0.36, 1) forwards;
+        }
+
+        @keyframes shardFly {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) rotate(0deg) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx, 120px), var(--ty, 260px)) rotate(var(--rot, 65deg)) scale(0.75);
+            }
+        }
+
+        /* Lienzo de partículas festivas */
+        #festive-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Luces ambientales de fondo */
+        .ambient-glow {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.35;
+            z-index: 0;
+            animation: floatGlow 10s ease-in-out infinite alternate;
+        }
+        .glow-1 {
+            width: 340px;
+            height: 340px;
+            background: #00a8cc;
+            top: -80px;
+            left: -80px;
+        }
+        .glow-2 {
+            width: 380px;
+            height: 380px;
+            background: #d4af37;
+            bottom: -100px;
+            right: -60px;
+            animation-delay: 3s;
+        }
+
+        @keyframes floatGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 25px) scale(1.12); }
+        }
+
+        /* Botón flotante de sonido ambiental */
+        .sound-toggle {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            z-index: 10;
+            background: rgba(15, 35, 62, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 226, 138, 0.35);
+            color: var(--gold-light);
+            padding: 9px 15px;
+            border-radius: 999px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+            transition: all 0.25s ease;
+        }
+
+        .sound-toggle:hover {
+            transform: translateY(-2px);
+            border-color: var(--cyan-glow);
+            color: #ffffff;
+        }
+
+        /* Tarjeta Principal Glassmorphism */
+        .card-container {
+            position: relative;
+            z-index: 2;
+            max-width: 650px;
+            width: 100%;
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), 0 0 30px rgba(0, 210, 255, 0.12);
+            animation: cardEntrance 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(35px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Barra superior animada */
+        .top-ribbon {
+            height: 6px;
+            width: 200%;
+            background: linear-gradient(90deg, #00d2ff, #d4af37, #ffe28a, #00d2ff);
+            background-size: 50% 100%;
+            animation: shimmerRibbon 4s linear infinite;
+        }
+
+        @keyframes shimmerRibbon {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Encabezado */
+        .header {
+            padding: 36px 28px 22px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .badge-ti {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 999px;
+            background: rgba(0, 210, 255, 0.12);
+            border: 1px solid rgba(0, 210, 255, 0.35);
+            color: #7ce0f5;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            animation: fadeUp 0.8s ease 0.2s both;
+        }
+
+        .client-greeting {
+            display: none;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--gold-light);
+            letter-spacing: 0.4px;
+            margin-bottom: 8px;
+            animation: fadeUp 0.8s ease 0.28s both;
+        }
+
+        .company-title {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+            margin-bottom: 6px;
+            animation: fadeUp 0.8s ease 0.35s both;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: var(--text-muted);
+            font-weight: 300;
+            animation: fadeUp 0.8s ease 0.45s both;
+        }
+
+        /* Número Gigante 2027 */
+        .year-showcase {
+            text-align: center;
+            padding: 22px 20px 8px;
+            animation: fadeUp 0.9s ease 0.55s both;
+        }
+
+        .year-label {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--gold-light);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .year-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            font-weight: 700;
+            line-height: 1;
+            background: linear-gradient(135deg, #fff6d6 0%, #f5c953 45%, #00d2ff 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shineText 4s ease-in-out infinite alternate;
+            filter: drop-shadow(0 4px 18px rgba(212, 175, 55, 0.28));
+        }
+
+        @keyframes shineText {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        /* Contador regresivo hacia 2027 */
+        .countdown-box {
+            margin: 18px auto 6px;
+            max-width: 500px;
+            background: rgba(7, 19, 36, 0.55);
+            border: 1px solid rgba(0, 210, 255, 0.22);
+            border-radius: 16px;
+            padding: 14px 16px;
+        }
+
+        .countdown-heading {
+            font-size: 11.5px;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            color: #7ce0f5;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .time-unit {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 8px 4px;
+        }
+
+        .time-val {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--gold-light);
+            display: block;
+            line-height: 1.1;
+        }
+
+        .time-lbl {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        /* Contenido */
+        .body-content {
+            padding: 20px 34px 36px;
+            animation: fadeUp 0.9s ease 0.7s both;
+        }
+
+        .greeting-title {
+            font-size: 22px;
+            font-weight: 600;
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 14px;
+        }
+
+        .greeting-text {
+            font-size: 15.5px;
+            line-height: 1.75;
+            color: #e2e8f0;
+            text-align: center;
+            margin-bottom: 22px;
+            font-weight: 300;
+        }
+
+        .greeting-text strong {
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+
+        /* Tarjeta de Deseo 2027 */
+        .wish-box {
+            background: linear-gradient(135deg, rgba(0, 168, 204, 0.14) 0%, rgba(212, 175, 55, 0.1) 100%);
+            border: 1px solid rgba(255, 226, 138, 0.25);
+            border-left: 4px solid var(--gold-main);
+            border-radius: 14px;
+            padding: 18px 22px;
+            margin: 18px 0 24px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .wish-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .wish-box-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--gold-light);
+            margin-bottom: 6px;
+        }
+
+        .wish-box p {
+            font-size: 14.5px;
+            line-height: 1.65;
+            color: #f1f5f9;
+            font-weight: 300;
+        }
+
+        .saved-wish-banner {
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: rgba(0, 210, 255, 0.14);
+            border: 1px dashed rgba(0, 210, 255, 0.45);
+            color: #e0f7ff;
+            font-size: 13.5px;
+            display: none;
+        }
+
+        /* Acciones interactivas */
+        .celebrate-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .btn-celebrate {
+            background: linear-gradient(135deg, #d4af37 0%, #f3cf65 100%);
+            color: #071324;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 999px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 14.5px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-celebrate:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 10px 26px rgba(212, 175, 55, 0.55);
+        }
+
+        .btn-wish-modal {
+            background: rgba(0, 210, 255, 0.14);
+            color: #ffffff;
+            border: 1px solid rgba(0, 210, 255, 0.45);
+            padding: 12px 22px;
+            border-radius: 999px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-wish-modal:hover {
+            background: rgba(0, 210, 255, 0.26);
+            transform: translateY(-2px);
+        }
+
+        /* Firma y Contacto */
+        .signature-section {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 24px;
+            text-align: center;
+        }
+
+        .signature-intro {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .signature-team {
+            font-size: 17px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 14px;
+        }
+
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .contact-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
+
+        .contact-pill:hover {
+            background: rgba(0, 210, 255, 0.18);
+            border-color: var(--cyan-glow);
+            transform: translateY(-2px);
+        }
+
+        .company-footer-name {
+            font-size: 13px;
+            color: #94a3b8;
+            letter-spacing: 0.5px;
+        }
+
+        /* Pie de página */
+        .footer {
+            background: rgba(4, 11, 22, 0.65);
+            padding: 18px 24px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 12px;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        /* Modal para escribir un deseo */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 9, 18, 0.78);
+            backdrop-filter: blur(6px);
+            z-index: 20;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.active {
+            display: flex;
+        }
+
+        .modal-box {
+            max-width: 440px;
+            width: 100%;
+            background: #0d223f;
+            border: 1px solid rgba(255, 226, 138, 0.35);
+            border-radius: 20px;
+            padding: 26px 24px;
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
+            animation: cardEntrance 0.35s ease;
+        }
+
+        .modal-title {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--gold-light);
+            margin-bottom: 8px;
+        }
+
+        .modal-desc {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+
+        .modal-textarea {
+            width: 100%;
+            min-height: 105px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(7, 19, 36, 0.75);
+            color: #ffffff;
+            font-family: 'Outfit', sans-serif;
+            font-size: 14px;
+            padding: 12px;
+            resize: vertical;
+            margin-bottom: 16px;
+            outline: none;
+        }
+
+        .modal-textarea:focus {
+            border-color: var(--cyan-glow);
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn-cancel {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text-muted);
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 13.5px;
+            cursor: pointer;
+        }
+
+        .btn-save-wish {
+            background: linear-gradient(135deg, #d4af37 0%, #f3cf65 100%);
+            border: none;
+            color: #071324;
+            padding: 9px 18px;
+            border-radius: 10px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .year-number { font-size: 52px; }
+            .company-title { font-size: 23px; }
+            .body-content { padding: 20px 20px 30px; }
+            .time-val { font-size: 16px; }
+            .sound-toggle { top: 12px; right: 12px; padding: 7px 12px; font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Vidrio "FELIZ AÑO" que aparece, se agrieta y se rompe en automático -->
+    <div id="glass-shatter-stage" aria-hidden="true">
+        <div class="glass-pane" id="glass-pane">
+            <svg class="glass-cracks" viewBox="0 0 600 220" preserveAspectRatio="none">
+                <polyline class="crack-line" points="300,110 215,52 120,18 35,0" />
+                <polyline class="crack-line" points="300,110 395,46 490,14 585,0" />
+                <polyline class="crack-line" points="300,110 230,165 145,205 60,220" />
+                <polyline class="crack-line" points="300,110 385,158 475,198 565,220" />
+                <polyline class="crack-line secondary" points="215,52 195,115 110,135" />
+                <polyline class="crack-line secondary" points="395,46 420,108 520,122" />
+                <polyline class="crack-line secondary" points="300,110 305,22 275,0" />
+                <polyline class="crack-line secondary" points="300,110 295,192 330,220" />
+            </svg>
+            <div class="glass-text">FELIZ AÑO</div>
+            <div class="glass-sub">Rompiendo barreras · 2027</div>
+        </div>
+    </div>
+
+    <!-- Botón de música ambiental opcional -->
+    <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="false">
+        <span id="sound-icon">🔇</span>
+        <span id="sound-label">Activar música</span>
+    </button>
+
+    <!-- Luces ambientales de fondo -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <!-- Lienzo de partículas animadas -->
+    <canvas id="festive-canvas"></canvas>
+
+    <!-- Tarjeta Principal -->
+    <main class="card-container">
+        <div class="top-ribbon"></div>
+
+        <header class="header">
+            <span class="badge-ti">✨ Departamento de TI · Edición Especial</span>
+            <div class="client-greeting" id="client-greeting"></div>
+            <h1 class="company-title">Comercializadora Tecrisi</h1>
+            <p class="subtitle" id="header-subtitle">Gracias por construir, innovar y caminar junto a nosotros este 2026</p>
+        </header>
+
+        <section class="year-showcase">
+            <span class="year-label">Brindemos por un extraordinario</span>
+            <div class="year-number">2027</div>
+
+            <div class="countdown-box" aria-live="polite">
+                <div class="countdown-heading" id="countdown-heading">Cuenta regresiva hacia el 2027</div>
+                <div class="countdown-grid">
+                    <div class="time-unit">
+                        <span class="time-val" id="cd-days">00</span>
+                        <span class="time-lbl">Días</span>
+                    </div>
+                    <div class="time-unit">
+                        <span class="time-val" id="cd-hours">00</span>
+                        <span class="time-lbl">Horas</span>
+                    </div>
+                    <div class="time-unit">
+                        <span class="time-val" id="cd-mins">00</span>
+                        <span class="time-lbl">Min</span>
+                    </div>
+                    <div class="time-unit">
+                        <span class="time-val" id="cd-secs">00</span>
+                        <span class="time-lbl">Seg</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="body-content">
+            <h2 class="greeting-title" id="main-greeting-title">¡Felices Fiestas y Feliz Navidad! 🎄🥂</h2>
+
+            <p class="greeting-text" id="main-greeting-text">
+                En esta época de pausa, gratitud y nuevos comienzos, te deseamos una <strong>Feliz Navidad</strong> llena de paz, salud y momentos inolvidables junto a quienes más quieres, y un <strong>Próspero Año Nuevo 2027</strong> colmado de metas cumplidas, evolución y grandes aciertos.
+            </p>
+
+            <div class="wish-box">
+                <div class="wish-box-title">✨ Nuestro deseo para este nuevo ciclo:</div>
+                <p>
+                    Que cada conexión nos mantenga más cerca, que cada proyecto abra nuevas oportunidades y que la tecnología siga siendo el puente para lograr grandes cosas juntos. ¡Vamos por un 2027 inolvidable!
+                </p>
+                <div class="saved-wish-banner" id="saved-wish-banner"></div>
+            </div>
+
+            <div class="celebrate-wrapper">
+                <button class="btn-celebrate" id="btn-celebrate" type="button">
+                    🥂 ¡Brindar por el 2027!
+                </button>
+                <button class="btn-wish-modal" id="btn-open-wish" type="button">
+                    ✍️ Escribir un deseo para 2027
+                </button>
+            </div>
+
+            <div class="signature-section">
+                <p class="signature-intro">Con todo nuestro aprecio y mejores deseos,</p>
+                <div class="signature-team">Soporte Técnico &amp; Área de TI</div>
+
+                <div class="contact-buttons">
+                    <a href="https://wa.me/525631667475" target="_blank" rel="noopener" class="contact-pill">
+                        <img src="https://cdn-icons-png.flaticon.com/24/3536/3536445.png" width="18" height="18" alt="WhatsApp">
+                        <span>WhatsApp TI</span>
+                    </a>
+                    <a href="mailto:rubensistemas@tecrisi.com" class="contact-pill">
+                        <img src="https://cdn-icons-png.flaticon.com/24/542/542689.png" width="18" height="18" alt="Correo">
+                        <span>Correo Directo</span>
+                    </a>
+                </div>
+
+                <div class="company-footer-name">Comercializadora Tecrisi</div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Mensaje de temporada del Departamento de Tecnologías de la Información.</p>
+            <p>© 2026–2027 Comercializadora Tecrisi. Todos los derechos reservados.</p>
+        </footer>
+    </main>
+
+    <!-- Modal para escribir deseo -->
+    <div class="modal-backdrop" id="wish-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-box">
+            <h3 class="modal-title" id="modal-title">✨ Tu deseo para el 2027</h3>
+            <p class="modal-desc">Escribe una meta, agradecimiento o deseo para este nuevo año. Se mostrará en tu tarjeta al guardarlo.</p>
+            <textarea class="modal-textarea" id="wish-input" maxlength="220" placeholder="Ejemplo: Que 2027 traiga salud, crecimiento y muchos proyectos exitosos..."></textarea>
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" id="btn-cancel-wish">Cancelar</button>
+                <button type="button" class="btn-save-wish" id="btn-save-wish">Guardar deseo</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* Saludo automático personalizado mediante ?cliente=Nombre */
+        function applyClientGreetingFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            const rawClient = params.get('cliente');
+            if (!rawClient) return;
+
+            const cleanClient = rawClient.replace(/\s+/g, ' ').trim().slice(0, 70);
+            if (!cleanClient) return;
+
+            const clientBadge = document.getElementById('client-greeting');
+            const subtitle = document.getElementById('header-subtitle');
+            const greetingTitle = document.getElementById('main-greeting-title');
+            const greetingText = document.getElementById('main-greeting-text');
+
+            if (clientBadge) {
+                clientBadge.textContent = `Para: ${cleanClient}`;
+                clientBadge.style.display = 'block';
+            }
+
+            if (subtitle) {
+                subtitle.textContent = `${cleanClient}, gracias por construir, innovar y caminar junto a nosotros este 2026`;
+            }
+
+            if (greetingTitle) {
+                greetingTitle.textContent = `¡Felices Fiestas y Feliz Navidad, ${cleanClient}! 🎄🥂`;
+            }
+
+            if (greetingText) {
+                greetingText.innerHTML = `En esta época de pausa, gratitud y nuevos comienzos, te deseamos a ti y a tu equipo una <strong>Feliz Navidad</strong> llena de paz, salud y momentos inolvidables, y un <strong>Próspero Año Nuevo 2027</strong> colmado de metas cumplidas, evolución y grandes aciertos.`;
+            }
+
+            document.title = `¡Felices Fiestas, ${cleanClient}! - Comercializadora Tecrisi`;
+        }
+
+        /* 0. Vidrio "FELIZ AÑO" que aparece, se agrieta y se rompe en automático */
+        function shatterGlassAutomatically() {
+            const stage = document.getElementById('glass-shatter-stage');
+            const pane = document.getElementById('glass-pane');
+            if (!stage || !pane) return;
+
+            setTimeout(() => {
+                const rect = pane.getBoundingClientRect();
+                const cols = 6;
+                const rows = 3;
+                const cellW = rect.width / cols;
+                const cellH = rect.height / rows;
+
+                pane.style.opacity = '0';
+                pane.style.transition = 'opacity 0.08s ease';
+
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        const shard = document.createElement('div');
+                        shard.className = 'shard';
+
+                        const x = rect.left + c * cellW;
+                        const y = rect.top + r * cellH;
+                        const centerX = rect.left + rect.width / 2;
+                        const centerY = rect.top + rect.height / 2;
+
+                        const dx = (x + cellW / 2) - centerX;
+                        const dy = (y + cellH / 2) - centerY;
+
+                        const tx = dx * 1.45 + (Math.random() - 0.5) * 90;
+                        const ty = Math.max(140, dy * 1.35 + Math.random() * 240 + 110);
+                        const rot = (Math.random() - 0.5) * 140;
+                        const dur = (0.85 + Math.random() * 0.55).toFixed(2) + 's';
+
+                        const p1 = `${Math.floor(Math.random() * 18)}% ${Math.floor(Math.random() * 18)}%`;
+                        const p2 = `${82 + Math.floor(Math.random() * 18)}% ${Math.floor(Math.random() * 20)}%`;
+                        const p3 = `${85 + Math.floor(Math.random() * 15)}% ${82 + Math.floor(Math.random() * 18)}%`;
+                        const p4 = `${Math.floor(Math.random() * 20)}% ${80 + Math.floor(Math.random() * 20)}%`;
+
+                        shard.style.left = `${x}px`;
+                        shard.style.top = `${y}px`;
+                        shard.style.width = `${cellW + 4}px`;
+                        shard.style.height = `${cellH + 4}px`;
+                        shard.style.clipPath = `polygon(${p1}, ${p2}, ${p3}, ${p4})`;
+                        shard.style.setProperty('--tx', `${tx}px`);
+                        shard.style.setProperty('--ty', `${ty}px`);
+                        shard.style.setProperty('--rot', `${rot}deg`);
+                        shard.style.setProperty('--dur', dur);
+
+                        stage.appendChild(shard);
+                    }
+                }
+
+                if (typeof triggerCelebration === 'function') {
+                    triggerCelebration(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                }
+
+                setTimeout(() => {
+                    stage.remove();
+                }, 1500);
+            }, 1350);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            applyClientGreetingFromUrl();
+            shatterGlassAutomatically();
+        });
+
+        /* 1. Contador regresivo hacia el 1 de enero de 2027 */
+        const targetDate = new Date('2027-01-01T00:00:00').getTime();
+
+        function updateCountdown() {
+            const now = Date.now();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                document.getElementById('countdown-heading').textContent = '¡Bienvenido el Año Nuevo 2027!';
+                document.getElementById('cd-days').textContent = '00';
+                document.getElementById('cd-hours').textContent = '00';
+                document.getElementById('cd-mins').textContent = '00';
+                document.getElementById('cd-secs').textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / (1000 * 60)) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+            document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        /* 2. Música ambiental suave con Web Audio API (sin archivos externos) */
+        let audioCtx = null;
+        let musicInterval = null;
+        let isPlaying = false;
+
+        const melodyNotes = [523.25, 659.25, 783.99, 1046.50, 783.99, 659.25, 587.33, 880.00];
+        let noteIndex = 0;
+
+        function playSoftChime(freq) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.4);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + 1.45);
+        }
+
+        function toggleMusic() {
+            const btn = document.getElementById('sound-toggle');
+            const icon = document.getElementById('sound-icon');
+            const label = document.getElementById('sound-label');
+
+            if (!isPlaying) {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContextClass();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                isPlaying = true;
+                btn.setAttribute('aria-pressed', 'true');
+                icon.textContent = '🔊';
+                label.textContent = 'Música activa';
+
+                playSoftChime(melodyNotes[noteIndex % melodyNotes.length]);
+                noteIndex++;
+
+                musicInterval = setInterval(() => {
+                    playSoftChime(melodyNotes[noteIndex % melodyNotes.length]);
+                    noteIndex++;
+                }, 900);
+            } else {
+                isPlaying = false;
+                btn.setAttribute('aria-pressed', 'false');
+                icon.textContent = '🔇';
+                label.textContent = 'Activar música';
+                clearInterval(musicInterval);
+            }
+        }
+        document.getElementById('sound-toggle').addEventListener('click', toggleMusic);
+
+        /* 3. Modal para escribir un deseo */
+		
+		const WHATSAPP_PHONE = '525631667475';
+        const modal = document.getElementById('wish-modal');
+        const wishInput = document.getElementById('wish-input');
+        const savedWishBanner = document.getElementById('saved-wish-banner');
+		
+		
+		function getClientNameFromUrl() {
+			const params = new URLSearchParams(window.location.search);
+			const rawClient = params.get('cliente');
+			return rawClient ? rawClient.replace(/\s+/g, ' ').trim().slice(0, 70) : '';
+		}
+
+        document.getElementById('btn-open-wish').addEventListener('click', () => {
+            modal.classList.add('active');
+            wishInput.focus();
+        });
+
+        document.getElementById('btn-cancel-wish').addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) modal.classList.remove('active');
+        });
+
+		document.getElementById('btn-save-wish').addEventListener('click', () => {
+			const text = wishInput.value.trim();
+			if (!text) {
+				wishInput.focus();
+				return;
+			}
+
+			const params = new URLSearchParams(window.location.search);
+			const cliente = params.get('cliente') || 'Un cliente';
+
+			savedWishBanner.textContent = `💫 Tu deseo para 2027: "${text}"`;
+			savedWishBanner.style.display = 'block';
+			modal.classList.remove('active');
+			wishInput.value = '';
+			triggerCelebration(window.innerWidth / 2, window.innerHeight / 2);
+
+			// Prepara el mensaje y redirige en la misma pestaña sin abrir otra ventana
+			const phone = '525631667475';
+			const message = `✨ *Deseo para 2027* (de ${cliente}):\n"${text}"`;
+			const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+			setTimeout(() => {
+				window.location.href = whatsappUrl;
+			}, 900); // Pausa breve para que alcance a verse el destello de celebración
+		});
+
+		
+		
+		/*document.getElementById('btn-save-wish').addEventListener('click', async () => {
+			const text = wishInput.value.trim();
+			if (!text) {
+				wishInput.focus();
+				return;
+			}
+          
+			const btnSave = document.getElementById('btn-save-wish');
+				const originalBtnText = btnSave.textContent;
+				btnSave.disabled = true;
+				btnSave.textContent = 'Enviando...';
+
+				// Obtener nombre del cliente si viene en la URL (?cliente=...)
+				const params = new URLSearchParams(window.location.search);
+				const cliente = params.get('cliente') || 'Cliente / Visitante';
+
+				try {
+					// Envío silencioso en segundo plano a tu servidor PHP
+					const response = await fetch('enviar_deseo.php', {
+						method: 'POST',
+						headers: { 'Content-Type': 'application/json' },
+						body: JSON.stringify({
+							cliente: cliente,
+							deseo: text,
+							telefono: '525631667475'
+						})
+					});
+
+					const result = await response.json();
+
+					if (result.ok) {
+						savedWishBanner.textContent = `💫 Tu deseo para 2027 ha sido enviado: "${text}"`;
+					} else {
+						savedWishBanner.textContent = `💫 Tu deseo para 2027: "${text}"`;
+					}
+				} catch (error) {
+					console.error('Error al enviar deseo:', error);
+					savedWishBanner.textContent = `💫 Tu deseo para 2027: "${text}"`;
+				} finally {
+					savedWishBanner.style.display = 'block';
+					modal.classList.remove('active');
+					wishInput.value = '';
+					btnSave.disabled = false;
+					btnSave.textContent = originalBtnText;
+					triggerCelebration(window.innerWidth / 2, window.innerHeight / 2);
+				}
+			});
+			*/
+
+        /* 4. Lienzo de partículas ambientales y celebración */
+        const canvas = document.getElementById('festive-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let burstParticles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class AmbientParticle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.radius = Math.random() * 2.2 + 0.6;
+                this.speedY = Math.random() * 0.45 + 0.15;
+                this.speedX = (Math.random() - 0.5) * 0.3;
+                this.alpha = Math.random() * 0.6 + 0.2;
+                this.color = Math.random() > 0.35 ? '255, 226, 138' : '0, 210, 255';
+            }
+            update() {
+                this.y -= this.speedY;
+                this.x += this.speedX;
+                if (this.y < -10) {
+                    this.y = canvas.height + 10;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${this.color}, ${this.alpha})`;
+                ctx.fill();
+            }
+        }
+
+        class BurstParticle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 6 + 2;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed - 2;
+                this.gravity = 0.12;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.015 + 0.012;
+                this.size = Math.random() * 4 + 2;
+                const colors = ['#ffe28a', '#d4af37', '#00d2ff', '#ffffff', '#7ce0f5'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+            update() {
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.alpha);
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < 65; i++) {
+            particles.push(new AmbientParticle());
+        }
+
+        function triggerCelebration(x, y) {
+            for (let i = 0; i < 75; i++) {
+                burstParticles.push(new BurstParticle(x, y));
+            }
+        }
+
+        document.getElementById('btn-celebrate').addEventListener('click', (e) => {
+            const rect = e.target.getBoundingClientRect();
+            triggerCelebration(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        });
+
+        setTimeout(() => {
+            triggerCelebration(window.innerWidth / 2, window.innerHeight * 0.35);
+        }, 1450);
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            burstParticles = burstParticles.filter(p => p.alpha > 0);
+            burstParticles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
